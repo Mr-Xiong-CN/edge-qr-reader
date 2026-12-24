@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二维码识别</title>
+  <link rel="stylesheet" href="decode.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        <path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"></path>
+      </svg>
+      <h1>二维码识别</h1>
+    </div>
+    <button id="closeBtn" class="icon-btn" type="button" title="关闭 (Esc)" aria-label="关闭">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="statusBox" class="status-box" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p id="statusText">正在识别…</p>
+    </section>
+
+    <section id="previewBox" class="preview-box hidden" aria-label="二维码预览">
+      <img id="previewImg" alt="二维码预览">
+    </section>
+
+    <section id="errorBox" class="error-box hidden" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <div class="error-body">
+        <div class="error-title">识别失败</div>
+        <div id="errorText" class="error-text"></div>
+      </div>
+    </section>
+
+    <section id="resultBox" class="result-box hidden" aria-label="识别结果">
+      <div class="result-head">
+        <span class="result-label">识别结果</span>
+        <span id="typeBadge" class="badge">文本</span>
+      </div>
+      <pre id="resultText" class="result-text" tabindex="0"></pre>
+      <div class="actions">
+        <button id="copyBtn" class="btn primary" type="button">复制内容</button>
+        <button id="openBtn" class="btn hidden" type="button">打开链接</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/jsQR.js"></script>
+  <script src="decode.js"></script>
+</body>
+</html>
